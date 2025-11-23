@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Aurora by Fisicoleguillas</title>
+  <style>
+    /* =========================================================
+       ESTILOS GLOBALES Y VARIABLES
+       ========================================================= */
+    :root{
+      --bg:rgb(11,15,20); 
+    --card:rgb(18,24,33); 
+    --muted:rgb(200,200,195); 
+    --accent:rgb(73,163,255); 
+    --accent-2:rgb(155,107,255); 
+    --text:rgb(233,240,247); 
+    --ring:rgba(73,163,255,.35); 
+    }
+
+    *{box-sizing:border-box} 
+    html,body{
+      margin:0;                
+      height:100%;             
+      scroll-behavior:smooth;  
+      background:var(--bg);
+      color:var(--text);
+      font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif; 
+    }
+    a{ 
+      color:inherit;
+      text-decoration:none
+    }
+    img{
+      max-width:100%;
+      display:block
+    }    
+
+    /* =========================================================
+       HEADER Y NAVEGACIÓN
+       ========================================================= */
+    header{
+      position:sticky;
+      top:0;
+      z-index:10; 
+      background:linear-gradient(180deg,rgba(11,15,20,.9),rgba(11,15,20,.5));
+      backdrop-filter:blur(10px); 
+      border-bottom:1px solid rgba(255,255,255,.06)
+    }
+    fieldset{border:none;margin:16px 0 0;padding:0}
+    .option{display:block;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;margin:10px 0;cursor:pointer;transition:transform .06s ease, border-color .2s}
+    .option:hover{transform:translateY(-1px)}
+    .option input{position:absolute;opacity:0;pointer-events:none}
+    .option.correct{border-color:var(--ok);background:rgba(34,197,94,.08)}
+    .option.wrong{border-color:var(--bad);background:rgba(239,68,68,.08)}
+    .controls{display:flex;gap:12px;justify-content:flex-end;margin-top:16px}
+    .nav{
+      max-width:1200px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      gap:16px;
+      padding:14px 20px
+    }
+    .brand{
+      font-weight:700;
+      letter-spacing:.4px
+    }
+    .spacer{
+      flex:1
+    } 
+    .menu a{
+      padding:.5rem .8rem;
+      border-radius:.6rem;
+      display:inline-block
+    }
+    .menu a:hover,.menu a:focus{
+      outline:none;
+      background:rgba(255,255,255,.06)
+    }
+
+    /* =========================================================
+       HERO (INICIO)
+       ========================================================= */
+    .hero{
+      position:relative;
+      isolation:isolate
+    }
+    .hero .wrap{
+      max-width:1200px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:28px;
+      padding:64px 20px 40px}
+    .hero h1{
+      font-size:clamp(28px,4.5vw,48px);
+      line-height:1.1;
+      margin:0 0 10px
+    }
+    .hero p{
+      color:var(--muted)
+    }
+    .cta{
+      display:flex;
+      gap:12px;
+      margin-top:18px
+    }
+    .btn{
+      border:0;
+      border-radius:12px;
+      padding:12px 16px;
+      background:var(--accent);
+      color:#001829;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 8px 30px -10px var(--ring)
+    }
+    .btn.secondary{background:transparent;
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.18)}
+    .btn:focus-visible{outline:2px solid var(--ring)
+    }
+
+    /* =========================================================
+       TARJETAS DE SECCIONES
+       ========================================================= */
+    .section{
+      max-width:1200px;
+      margin:auto;padding:56px 20px}
+    .video {
+      position: relative;
+      aspect-ratio: 16/9;
+      border-radius: 16px;
+      /*overflow: hidden;*/
+      background: center/cover no-repeat;
+      cursor: pointer;
+
+      width: 100%;       
+      max-width: 800px;  
+      margin: 0 auto;    
+    }
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px
+    }
+    .cards2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px
+    }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.06);
+      padding:18px;
+      border-radius:16px;
+      box-shadow:0 10px 30px -18px rgba(0,0,0,.6);
+      cursor:pointer;
+    }
+    .card h3{margin:.2rem 0 .4rem}
+    .muted{color:var(--muted)}
+    #name{text-align: center}
+
+    /* =========================================================
+       MINIATURA DEL JUEGO (thumb)
+       ========================================================= */
+    .thumb{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:center/cover no-repeat;cursor:pointer}
+    .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.0) 30%,rgba(0,0,0,.35));pointer-events:none}
+    .thumb .play-btn{position:absolute;
+      inset:auto auto 35% 45%;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.2);
+      background:rgba(255,255,255,.5);backdrop-filter:blur(4px);
+      cursor:pointer;
+      z-index:1}
+    .thumb .play-btn:hover{background:rgba(0,0,0,.65)}
+
+    /* =========================================================
+       MODAL DEL JUEGO A PANTALLA COMPLETA
+       ========================================================= */
+    .modal{position:fixed;inset:0;background:#000a;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50}
+    .modal .modal-body{position:relative;width:min(1200px,95vw);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0a0e13;border:1px solid rgba(255,255,255,.06)}
+    .modal .topbar{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:rgba(0,0,0,.35);border-bottom:1px solid rgba(255,255,255,.08);z-index:10}
+    .modal .topbar .actions{display:flex;gap:8px}
+    .icon-btn{display:none;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--text);padding:8px 10px;border-radius:10px;cursor:pointer}
+    .icon-btn:hover{background:rgba(255,255,255,.08)}
+
+    /* =========================================================
+       ÁREA DEL JUEGO DENTRO DEL MODAL
+       ========================================================= */
+    .game{position:relative;width:100%;height:100%;overflow:hidden;user-select:none}
+    .game-bg{position:absolute;inset:0;background:center/cover no-repeat;transition:background-image .6s ease-in-out}
+    .game:focus-visible{outline:2px solid var(--ring)}
+
+    .game .btn{position:absolute;width:5vw;height:5vw;min-width:44px;min-height:44px;max-width:96px;max-height:96px;border:none;border-radius:.8vw;background:transparent;cursor:pointer;transition:transform .2s;z-index:5; 
+        box-shadow: none; outline: none}
+    .game .btn:hover{transform:scale(1.1)}
+    .game .btn img{width:100%;height:100%;object-fit:contain}
+    .game #fotografo{top:10vh;left:50vw}
+    .game #granjero{top:24vh;left:20vw}
+    .game #profesor{top:26vh; left:44vw}
+    .game #musulmana{top:35vh;left:49vw}
+    .game #piloto{top:46vh; left:68vw}
+    .game #back{top:10vh;left:8vw;display:none}
+
+    .game .btn:hover, .game .btn:focus {
+      background: transparent; 
+      transform: scale(1.1); 
+      outline: none;
+    }
+
+    .game .personaje{position:absolute;bottom:2vh;right:2vw;width:25vw;max-width:320px;max-height:50vh;display:none;z-index:4;animation:fadeIn .8s forwards}
+    .game #cuadroTexto{position:absolute;bottom:2vh;left:20%;transform:translateX(0);width:60%;max-width:50vw;background-color:rgba(0,0,0,.6);color:#fff;padding:1.2vh 1vw;border-radius:1vw;font-size:min(1.5vw,18px);text-align:left;display:none;z-index:6;animation:fadeIn .8s forwards}
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    /* =========================================================
+       FORMULARIO DE CONTACTO Y FOOTER
+       ========================================================= */
+    form{display:grid;gap:12px;max-width:560px}
+    input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0e141b;color:var(--text)}
+    input:focus,textarea:focus{outline:2px solid var(--ring)}
+    footer{border-top:1px solid rgba(255,255,255,.06);padding:28px 20px;color:var(--muted)}
+
+    /* =========================================================
+       RESPONSIVE (media queries)
+       ========================================================= */
+    @media (max-width: 900px){
+      .hero .wrap{grid-template-columns:1fr} 
+      .cards{grid-template-columns:1fr 1fr}  
+      .game #cuadroTexto{left:10%;width:80%;max-width:none} 
+    }
+    @media (max-width: 640px){
+      .cards{grid-template-columns:1fr} 
+    }
+
+    .circle-img {
+      width: 120px; 
+      height: 120px; 
+      border-radius: 50%; 
+      overflow: hidden; 
+      margin: 0 auto; 
+    }
+
+    .circle-img img {
+      width: 100%; 
+      height: 100%;
+      object-fit: cover; 
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 25% 25% 26% 25%; 
+      grid-template-rows: auto auto ;  
+      gap: 10px;                      
+      padding: 20px;
+      width: 100%;                     
+      box-sizing: border-box;         
+      justify-items: center;          
+    }
+    .container .card{
+      width:20vw;
+      text-align: center;
+    }
+  .popup {
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.06);
+      padding:18px;
+      border-radius:16px;
+      box-shadow:0 10px 30px -18px rgba(0,0,0,.6);
+      width: 60%;
+      /*max-width: 500px;*/
+      text-align: left;
+      animation: fadeIn 0.3s ease;
+      overflow-y: auto; 
+      max-height: 80vh;
+    }
+  .popup-imagen{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .popup-imagen img{
+    width:70%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none; 
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+  .close-btn {
+    display: block;
+    margin: 20px auto 0 auto;
+    padding: 10px 20px;
+    border: none;
+    background:var(--accent);
+    color:#001829;    
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  #quiz{
+  background:var(--card);
+  color:var(--text);
+  border-radius:12px;
+  padding:16px;
+  max-width:720px;
+  margin:24px auto;
+  position:relative;
+  z-index:10000;
+  display: none;
+  top:30vh;
+}
+  .heart{
+    height: 4vw;
+    width: 4vw;
+    display: none;
+    z-index:10000;
+    position:absolute;
+  }
+  #heart1{
+    top:5vh;
+    right:17vw;
+  }
+  #heart2{
+    top:5vh;
+    right:11vw;
+  }
+  #heart3{
+    top:5vh;
+    right:5vw;
+  }
+  #btnReiniciar{
+    display: none;
+  }
+  #btnComprobar{
+    display: block;
+    margin: 20px auto 0 auto;
+    padding: 10px 20px;
+    border: none;
+    background:var(--accent);
+    color:#001829;    
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  #btnSiguiente{
+    display: block;
+    margin: 20px auto 0 auto;
+    padding: 10px 20px;
+    border: none;
+    background:var(--accent);
+    color:#001829;    
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  .name_modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background:rgb(0,0,0,0.5);
+  color:var(--text);
+  justify-content: center;
+  align-items: center;
+}
+
+.name_modal-content {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 8px;
+}
+#nameSubmit{
+  display: block;
+    margin: 20px auto 0 auto;
+    padding: 10px 20px;
+    border: none;
+    background:var(--accent);
+    color:#001829;    
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.justificado {
+    text-align: justify;
+    text-justify: inter-word;  
+    hyphens: auto;             
+  }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER / NAVEGACIÓN FIJA
+       ========================================================= -->
+  <header>
+    <nav class="nav" aria-label="Principal">
+      <div class="brand">🛰️ Project Aurora</div>
+      <div class="spacer"></div>
+      <div class="menu" role="navigation">
+        <a href="#inicio">Home</a>
+        <a href="#acerca">Information</a>
+        <a href="#demo">Demonstration </a>
+        <a href="#juego">Play</a>
+        <a href="#¿Quiénes somos?">Who are we?</a>
+        <a href="#Sources">Sources & Mentions</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       INICIO
+       ========================================================= -->
+  <main id="inicio" class="hero" tabindex="-1">
+    <div class="wrap">
+      <div>
+        <h1>Project Aurora: Learning About Space Weather</h1>
+        <p>Space Weather Through the Eyes of Earthlings</p>
+        <div class="cta">
+          <a class="btn" href="#juego">Let's Play!</a>
+          <a class="btn secondary" href="#demo">Project Demonstration</a>
+        </div>
+      </div>
+      <div class="preview">
+        <img alt="Vista previa" src="thumb.png" />
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       SECCIÓN: INFO + TARJETAS DE SECCIONES
+       ========================================================= -->
+  <section id="acerca" class="section">
+    <h2>Information</h2>
+    <p class="muted">Here you can click the different cards to learn more about each topic</p>
+    <div class="cards" id="secciones">
+      <article class="card" id="Def"><h3>Space Weather</h3><p class="muted">What is space weather?</p></article>
+      <article class="card" id="Events"><h3>Events Related</h3><p class="muted">Historical space weather events</p></article>
+      <article class="card" id ="Study"><h3>Studying Space Weather</h3><p class="muted">How is space weather studied?</p></article>
+    </div>
+    <br>
+    <div class="cards" id="secciones">
+      <article class="card" id="TormentaSolar"><h3>Solar Storms</h3><p class="muted">What is a solar storm?</p></article>
+      <article class="card" id="RadiaciónCósmica"><h3>Cosmic Radiation</h3><p class="muted">What is cosmic radiation?</p></article>
+      <article class="card" id ="AuroraBoreal"><h3>Auroras</h3><p class="muted">What is an aurora?</p></article>
+    </div>
+  </section>
+
+  <div class="overlay" id="InfoSolar">
+    <div class="popup">
+      <h2>Solar Storms</h2>
+      <div class="popup-imagen">
+      <img src="TormentaSolar.jpg">
+      </div>
+      <p class="justificado">
+        We can define solar storms as sudden explosions of energy, particles, magnetic fields, and material that the Sun ejects into the solar system and outer space. <br>
+        These solar storms occur when the Sun’s equator rotates faster than its poles, causing the magnetic fields to twist until they eventually break and reconnect. <br>
+        To study solar storms in more detail, we will divide them into three types: solar flares, coronal mass ejections, and radiation storms. </p>
+        <h3>I) Solar Flare</h3> 
+        <p class="justificado"> Solar flares are intense explosions of electromagnetic energy that occur in the Sun’s atmosphere, specifically in a region known as the chromosphere. These eruptions release a large amount of energy in the form of electromagnetic radiation, ranging from X-rays to radio waves. <br>
+This phenomenon occurs when the Sun’s magnetic field undergoes a violent and sudden reorganization through a process known as magnetic reconnection. This process involves the connection and annihilation of two magnetic field lines, releasing enormous amounts of energy. To grasp the magnitude of this event, the energy released by a single solar flare is equivalent to Earth’s total energy production over the course of an entire year.
+ <br>
+Solar flares can affect the propagation of radio waves and disrupt satellite communications due to the ionization of the upper layers of Earth’s atmosphere—a phenomenon known as a radio blackout. In addition, the energetic particles produced by the explosion can impact satellites and spacecraft, damaging their electronic components and communication systems.<br>
+ Solar flares are also associated with sunspots, cooler and darker areas on the Sun’s surface where magnetic fields are particularly intense. These solar eruptions typically occur during the previously mentioned solar maximum, when solar activity reaches its peak in the 11-year solar cycle. During this period, solar flares are more frequent and their impact on Earth is greater. <br>
+    </p>
+    <h3>II) Coronal Mass Ejections </h3>
+    <p class="justificado"> Coronal Mass Ejections (CMEs) are one of the most powerful forms of solar activity, consisting of massive eruptions of charged plasma and magnetic field lines released from the solar corona, the outermost layer of the Sun’s atmosphere. This phenomenon occurs when the stresses accumulated in the Sun’s magnetic fields are suddenly released, causing the ejection of vast amounts of ionized gas at extremely high speeds—reaching up to 3,000 kilometers per second. These ejections can travel through space, and when directed toward Earth, they have the potential to interact with the geomagnetic field, causing geomagnetic disturbances known as solar storms. <br>
+      CMEs can affect both Earth’s atmosphere and the technological infrastructure in orbit. Upon reaching Earth’s magnetic field, the particles from the CME can induce strong electrical currents in satellites and power grids, disrupting their operation and even damaging components. These geomagnetic storms can also increase radiation levels in Earth’s orbit, posing risks to astronauts and space missions. The interaction between CME particles and Earth’s atmosphere can also produce visual phenomena such as the aurora borealis and aurora australis, as excited solar particles collide with atmospheric gases, emitting light. <br>
+      Like solar flares, CMEs reach their peak activity during the solar maximum.
+    </p>
+    <h3> III) Radiation Storm </h3>
+    <p class="justificado"> This phenomenon is the consequence of those solar eruptions that accelerate particles to extremely high speeds—reaching up to 300 million kilometers per hour—allowing them to reach Earth in approximately 30 minutes.<br>
+These types of storms are highly significant due to their strong ability to disrupt Earth’s electronic systems, deeply degrading electronic components, ionizing atoms in our atmosphere, and even penetrating human tissue in individuals located at high altitudes.
+</p>
+      <button class="close-btn" id="cerrarPopup1">Close</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="InfoCósmica">
+    <div class="popup">
+      <h2>Cosmic Radiation</h2>
+      <div class="popup-imagen">
+      <img src="radiacion.webp">
+      </div>
+      <p class="justificado">
+        When we talk about cosmic radiation, we refer to those high-energy subatomic particles that travel at high speeds from outer space and can affect both the Earth and the living beings that inhabit it. These particles come from various space sources such as the Sun, supernova explosions, or deep space.<br>
+        This radiation can be dangerous to the health of astronauts and can also affect technological systems located near Earth. However, those coming from deep space are not as energetic, so they do not have a major impact on Earth. Despite this, it is essential to study them for future long-term space missions. On the other hand, the particles that come from closer stars and from the Sun can have a significant influence on Earth due to their high energy, being capable of causing serious problems in technological systems that are fundamental to modern life.
+      </p>
+      <button class="close-btn" id="cerrarPopup2">Close</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="InfoDef">
+    <div class="popup">
+      <h2>Space Weather</h2>
+      <div class="popup-imagen">
+      <img src="definicion.jpg">
+      </div>
+      <p class="justificado">
+        Space weather refers to the set of physical conditions that occur in outer space and that can have a direct impact on Earth, the technology we use, and the systems we have in orbit. This phenomenon is mainly determined by the activity of the Sun, which, through a series of processes such as solar flares or coronal mass ejections (CMEs), emits charged particles and radiation into space. These particles can interact with Earth’s magnetic field and atmosphere, creating auroras (northern and southern lights), disruptions in telecommunication systems, and even damage to satellites and navigation systems.<br>
+        As mentioned earlier, the Sun is the main driver of space weather, following an 11-year cycle during which its magnetic activity varies, reaching a point of maximum activity known as the solar maximum. During this period of heightened activity, events such as solar flares and coronal mass ejections occur relatively frequently, releasing energetic particles toward Earth and the rest of space.
+        <br>
+        Despite the unpredictability of certain aspects of space weather, it is true that thanks to years of research and the development of predictive models, we can now anticipate many of these phenomena and thus minimize their negative impact.
+      </p>
+      <button class="close-btn" id="cerrarPopup4">Close</button>
+    </div>
+  </div>
+  <div class="overlay" id="InfoEvents">
+    <div class="popup">
+      <h2>Events</h2>
+      <div class="popup-imagen">
+      <img src="eventos.jpg">
+      </div>
+      <p class="justificado">
+        To better understand the importance of space weather, let us look at some remarkable historical events related to it.<br>
+        The most notable of these is undoubtedly the Carrington Event of 1859. A solar storm of such magnitude occurred that it produced red auroras visible even near the equator and disrupted telegraph communications across much of the world, also causing several fires and failures in the primitive electrical systems of the time. <br>
+        In 1921, a major geomagnetic storm caused blackouts on Broadway and brought American railway operations to a halt. By 1967, during the height of the Cold War, another storm almost triggered an armed conflict when radar and radio communications were severely disrupted, raising suspicions of potential Soviet involvement. In 1989, Canada experienced a massive power outage that left nearly six million people without electricity. <br>
+        Although we continue to advance technologically at an astonishing pace, it is clear that there is still much to learn and study in this field.
+      </p>
+      <button class="close-btn" id="cerrarPopup5">Close</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="InfoStudy">
+    <div class="popup">
+      <h2>Studying Space Weather</h2>
+      <div class="popup-imagen">
+      <img src="estudios.jpeg">
+      </div>
+      <p class="justificado">
+        The first thing we must understand is that, in order to study space weather, we must first study solar activity, as it is the most determining factor in this field. To achieve this, both NASA and the European Space Agency (ESA) operate advanced monitoring systems designed to study the solar surface, with a particular focus on sunspots and active regions.<br>
+        For instance, there is the Parker Solar Probe, capable of approaching our star closely enough to “touch” it, thereby providing unprecedented data for solar research. Additionally, solar storms are studied directly through systems such as NASA’s Magnetospheric Multiscale Mission (MMS), which investigates how these phenomena interact with the magnetosphere, or even within Earth’s own atmosphere through missions like Global-scale Observations of the Limb and Disk (GOLD).
+      </p>
+      <button class="close-btn" id="cerrarPopup6">Close</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="InfoAurora">
+    <div class="popup">
+      <h2>Auroras</h2>
+      <div class="popup-imagen">
+      <img src="boreal.webp">
+      </div>
+      <p class="justificado">
+        Auroras are bright lights that appear in the sky near Earth’s poles. These lights are generated by the interaction between solar particles and the gases in Earth’s atmosphere.<br>
+As previously mentioned, there are both aurora borealis and aurora australis—the former occurring in the Northern Hemisphere, and the latter in the Southern Hemisphere. <br>
+The presence of these auroras indicates high levels of space weather activity, since a large number of charged particles are involved in this phenomenon. Although auroras are not dangerous to life on Earth, they represent the most visually striking manifestation of solar and geomagnetic activity.<br>
+
+The aurora borealis, which occurs in the Northern Hemisphere, and the aurora australis, in the Southern Hemisphere, are luminous phenomena that take place in Earth’s polar regions. They are the result of the interaction between charged particles emitted by the Sun and Earth’s magnetic field. These particles—mainly electrons and protons—are accelerated by solar phenomena such as solar flares and coronal mass ejections, and upon reaching Earth’s atmosphere, they are deflected toward the poles by the magnetosphere. There, they collide with atmospheric gases, primarily oxygen and nitrogen, producing atomic excitation that releases energy in the form of visible light.
+<br>
+As is evident, the aurora borealis and aurora australis are the most visible manifestations of solar activity. Their colors depend on the altitude at which they occur and on the type of gas with which the particles interact. For example, green auroras appear at altitudes around 100 km, and red auroras at about 200 km, both resulting from interactions with oxygen. Meanwhile, purple or even blue auroras occur when solar particles interact with nitrogen in the lower layers of the atmosphere.
+
+      </p>
+      <button class="close-btn" id="cerrarPopup3">Close</button>
+    </div>
+  </div>
+
+
+   <!-- VIDEO DE DEMOSTRACION -->
+
+  <section id="demo" class="section">
+    <h2>Demonstration Video</h2>
+    <p class="muted">Here's a video demonstration of the game we've been developing.</p>
+    <div class="frame" style="margin-top:8px">
+    <video class="video" controls>
+        <source src="VideoDemo.mp4">
+    </video>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN: JUEGO
+       ========================================================= -->
+
+  <section id="juego" class="section" aria-labelledby="juego-title">
+    <h2 id="juego-title">Play</h2>
+    <p class="muted">Click "Play" to open the game on Fullscreen</p>
+
+    <div class="frame" style="margin-top:8px">
+      <div class="thumb" id="thumb" style="background-image:url('thumb.png')">
+        <button class="play-btn" id="btnPlay" type="button" aria-label="Reproducir juego" onclick="window.__openGame && window.__openGame()">▶ Play</button>
+      </div>
+    </div>
+
+    <!-- Modal a pantalla completa con el juego real -->
+    <div class="modal" id="gameModal" aria-hidden="false" role="dialog" aria-label="Interactive World Map">
+      <div class="modal-body" id="modalBody">
+        <div class="topbar">
+          <span class="pill" id="estadoJuego">Escena Inicial</span>
+          <div class="actions">
+            <button class="icon-btn" id="btnReset" title="Reiniciar">Reiniciar</button>
+            <button class="icon-btn" id="btnExit" title="Volver">Volver</button>
+          </div>
+        </div>
+        <div class="game" id="game" tabindex="0">
+          <div class="game-bg" id="gameBg" style="background-image:url('casa.jpg')"></div>
+          <!-- Botones del mapa (solo dentro del juego, no en la miniatura) -->
+          <button class="btn" id="fotografo" aria-label="Fotógrafo"><img src="warning.png" alt="Punto Fotógrafo"/></button>
+          <button class="btn" id="granjero" aria-label="Granjero"><img src="warning.png" alt="Punto Granjero" /></button>
+          <button class="btn" id="profesor" aria-label="Profesor"><img src="warning.png" alt="Punto Profesor" /></button>
+          <button class="btn" id="musulmana" aria-label="Musulmana"><img src="warning.png" alt="Punto Musulmana" /></button>
+          <button class="btn" id="piloto" aria-label="Piloto"> <img src="warning.png" alt="Punto Piloto"></button>
+          <button class="btn" id="back" aria-label="Volver al mapa"><img src="back.png" alt="Volver al mapa" /></button>
+          <img class="heart" id="heart1" src="heart.png" alt="Corazón" />
+          <img class="heart" id="heart2" src="heart.png" alt="Corazón" />
+          <img class="heart" id="heart3" src="heart.png" alt="Corazón" />
+
+          <!-- Personajes -->
+          <img class="personaje" id="personaje_fotografo" src="fotografo.png" alt="Fotógrafo" />
+          <img class="personaje" id="personaje_granjero" src="granjero.png" alt="Granjero" />
+          <img class="personaje" id="personaje_profesor" src="profesor.png" alt="Profesor" />
+          <img class="personaje" id="personaje_musulmana" src="musulmana.png" alt="Musulmana" />
+          <img class="personaje" id="personaje_piloto" src="piloto.png" alt="Piloto" />
+          <img class="personaje" id="personaje_aurora" src="aurora.png" alt="Aurora" />
+          <img class="personaje" id="personaje_aurora_astronauta" src="aurora_astronauta.png" alt="AuroraAstronauta">
+
+          <!-- Cuadro de texto -->
+          <div id="cuadroTexto" role="status" aria-live="polite"></div>
+
+          <!-- NOMBRE -->
+          <div id="nameModal" class="name_modal" role="dialog" aria-hidden="true">
+            <div class="name_modal-content">
+              <h2>What's your Name?</h2>
+              <input type="text" id="nameInput" placeholder="Tu nombre">
+              <button id="nameSubmit">That's my name!</button>
+            </div>
+          </div>
+          <!-- Bloque del cuestionario -->
+          <div id="quiz" style="max-width:720px;margin:auto">
+            <div class="header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <h2 style="margin:0">Quiz</h2>
+              <span class="muted"><span id="step">1</span>/<span id="total">10</span></span>
+            </div>
+
+            <div class="progress" style="height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-bottom:12px">
+              <div id="bar" style="height:100%;width:0;background:#3b82f6"></div>
+            </div>
+
+            <p id="question" style="font-weight:600;margin:10px 0 6px"></p>
+
+            <form id="form" novalidate>
+              <fieldset id="choices"></fieldset>
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+                <button type="button" id="btnReiniciar">Reiniciar</button>
+                <button type="submit" id="btnComprobar" disabled>Check Answer</button>
+                <button type="button" id="btnSiguiente" class="hidden" style="display:none">Next</button>
+              </div>
+            </form>
+
+            <div id="final" class="hidden" style="display:none;margin-top:12px">
+              <p>Resultado: <span id="aciertos">0</span>/<span id="total2">0</span> (<span id="porcentaje">0</span>%)</p>
+              <button type="button" id="btnReiniciar2">Volver a empezar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN: ¿QUIÉNES SOMOS?
+       ========================================================= -->
+  <section id="¿Quiénes somos?" class="section">
+  <h2 id="WAW">Who are we?</h2>
+  <p class="muted">We are a group of four college students from Castilla y León, Spain</p>
+  <div>
+    <div class="container">
+      <!-- Persona 1 -->
+      <div>
+        <div class="circle-img">
+          <img src="juan3.jpg" alt="Juan">
+        </div>
+        <div class="card">
+        <h3>Juan de Frutos Jiménez</h3>
+        </div>
+      </div>
+
+      <div>
+      </div>
+
+      <!-- Persona 2 -->
+      <div>
+        <div class="circle-img">
+          <img src="RODRIGO.jpg" alt="Rodrigo">
+        </div>
+        <div class="card">
+        <h3>Rodrigo Escorial Magdaleno</h3>
+        </div>
+      </div>
+
+       <div>
+      </div>
+      <div>
+      </div>
+
+      <!-- Persona 3 -->
+      <div>
+        <div class="circle-img">
+          <img src="DANIEL.jpg" alt="Daniel">
+        </div>
+        <div class="card">
+        <h3>Daniel Uzquiza López</h3>
+        </div>
+      </div>
+      <div>
+      </div>
+      <!-- Persona 4 -->
+      <div>
+        <div class="circle-img">
+          <img src="NICOLÁS.jpg" alt="Nicolás">
+        </div>
+        <div class="card">
+        <h3>Nicolás Uzquiza López</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="section" id="Sources">
+    <h2>Sources & Mentions</h2>
+    <div class="cards2">
+      <article class="card" id="Info"><h3>Text & Info</h3></article>
+      <article class="card" id="Avatars"><h3>Avatars</h3></article>
+    </div>
+    <br>
+    <div class="cards2">
+      <article class="card" id="Images"><h3>Images</h3></article>
+      <article class="card" id="Icons"><h3>Icons</h3></article>
+    </div>
+  </section>
+
+  <div class="overlay" id="InfoInfo">
+    <div class="popup">
+      <h2>Texts & Information</h2>
+      <ul>
+        <li>https://science.nasa.gov/sun/solar-storms-and-flares/</li>
+        <li>https://svs.gsfc.nasa.gov/10959/</li>
+        <li>https://es.wikipedia.org/wiki/Radiaci%C3%B3n_c%C3%B3smica</li>
+        <li>https://ciencia.nasa.gov/sistema-solar/la-nasa-rastrea-tormenta-solar-mas-intensa-en-decadas/ </li>
+        <li>https://elpais.com/ciencia/2024-05-11/una-aurora-boreal-ilumina-los-cielos-de-espana-y-podria-volver-a-ser-observable-este-fin-de-semana.html</li>
+        <li>https://www.wsls.com/weather/2022/09/01/on-this-day-massive-solar-storm-carrington-event-caused-widespread-aurora-in-1859/</li>
+        <li>https://www.scmp.com/news/people-culture/article/3174425/scientists-find-oldest-description-aurora-or-northern-lights</li>
+      </ul>
+      <button class="close-btn" id="cerrarPopup7">Close</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="InfoAvatars">
+    <div class="popup">
+      <h2>Texts & Information</h2>
+      <ul>
+        <li>Auora: <a href="https://www.flaticon.es/iconos-gratis/profesor" title="profesor iconos">Profesor iconos creados por AmethystDesign - Flaticon</a> + ChatGPT (prompt: Make this character in pixel art)</li>
+        <li>Aurora Astronaut: ChatGPT (prompt:(Image of aurora) Make this character but with a space-suit ) </li>
+        <li>Teacher: Done by ChatGPT (prompt: Make a history teacher in pixel art style)</li>
+        <li>Photographer: <a href="https://www.flaticon.es/iconos-gratis/fotografo" title="fotógrafo iconos">Fotógrafo iconos creados por AmethystDesign - Flaticon</a> + ChatGPT (prompt: Make this character in pixel art)</li>
+        <li>Farmer:<a href="https://www.flaticon.es/iconos-gratis/agricultor" title="agricultor iconos">Agricultor iconos creados por Amethyst prime - Flaticon</a> + ChatGPT (prompt: Make this character in pixel art)</li>
+        <li>Pilot: <a href="https://www.flaticon.es/iconos-gratis/piloto" title="piloto iconos">Piloto iconos creados por Freepik - Flaticon</a> ChatGPT (prompt: Make this character in pixel art) </li>
+        <li>Engineer: <a href="https://www.flaticon.es/iconos-gratis/hijab" title="hijab iconos">Hijab iconos creados por BZZRINCANTATION - Flaticon</a>ChatGPT (prompt: Make this character in pixel art)</li>
+      </ul>
+      <button class="close-btn" id="cerrarPopup8">Close</button>
+    </div>
+  </div>
+
+
+  <div class="overlay" id="InfoBackgrounds">
+    <div class="popup">
+      <h2>Texts & Information</h2>
+      <ul>
+        <li>Office: https://muebleselpilar.net/consejos-para-decorar-tu-oficina-en-casa/ + ChatGPT (prompt: Make this image in pixel art)</li>
+        <li>International Space Station: https://blog.astropolar.es/estacion-espacial-internacional/ChatGPT (prompt: Make this image in pixel art) </li>
+        <li>World Map: https://www.reddit.com/r/MapPorn/comments/wm9syl/pixel_art_of_the_world_map/?tl=es-es </li>
+        <li>Laboratory: https://gethelphomework.laravel.cloud/question/several-technologies-exist-today-to-help-health-care-professionals-det-n9atcya7 + ChatGPT (prompt: Make this image in pixel art)
+        </li>
+        <li>Farm: Done by ChatGPT (prompt: Make a farm in pixel art style)</li>
+        <li>University of Salamanca: https://www.crimsoneducation.org/es/blog/6-razones-para-estudiar-en-la-universidad-de-salamanca ChatGPT (prompt: Make this image in pixel art and a the famous frog) </li>
+        <li>Forest cabin: Done by ChatGPT (prompt: Make a forest cabin in pixel art style)</li>
+        <li>Aurora Borealis: https://nuba.com/blog/guia-para-viajar-y-ver-la-aurora-boreal-en-laponia/ + ChatGPT (prompt: Make this image in pixel art)</li>
+        <li>Desert:https://www.turismomarruecos.net/destinos/desierto-sahara/ + ChatGPT (prompt: Make this image in pixel art)</li>
+        <li> Plane: Done by ChatGPT (prompt: Make aircraft cockpit in pixel art style)</li>
+        <li> Game Over: Done by ChatGPT (prompt: Make a game over background in pixel art style) </li>
+        <li>Quiz Background: https://capasdelatierra.org/campo-magnetico-magnetosfera/ + ChatGPT (prompt: Make this image in pixel art) </li>
+        <li>Background Project Aurora:Done by ChatGPT (prompt: Make game cover in the topic of a game called “Project Aurora” in pixel art style) </li>
+        <li> Sun satellite: https://www.elnorte.com/destino-el-sol/ar1866569 </li>
+        <li> Carrington event: https://mind4survival.com/the-carrington-event </li>
+        <li> Space Weather: https://www.gaceta.unam.mx/clima-espacial-a-estudio-en-al/ </li>
+      </ul>
+      <button class="close-btn" id="cerrarPopup9">Close</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="InfoIcons">
+    <div class="popup">
+      <h2>Icons</h2>
+      <ul>
+        <li>Shields: Done by ChatGPT (prompt: Make a plasma shield in pixel art style) </li>
+        <li>Warning: Done by ChatGPT (prompt: Make warning sing in pixel art style) </li>
+        <li>Back Arrow: Done by ChatGPT (prompt: Make back arrow in pixel art style) </li>
+      </ul>
+      <button class="close-btn" id="cerrarPopup10">Close</button>
+    </div>
+  </div>
+
+  <footer>
+    Project made for NASA Space Apps Pamplona 2025
+  </footer>
+
+<script>
+
+    // ------------------------------------------------------------
+    // JUEGO: MINIATURA + MODAL A PANTALLA COMPLETA
+    // ------------------------------------------------------------
+    (function(){
+      const modal = document.getElementById('gameModal');          
+      const modalBody = document.getElementById('modalBody');      
+      const openBtn = document.getElementById('btnPlay');          
+      const exitBtn = document.getElementById('btnExit');          
+      const thumbEl = document.getElementById('thumb');            
+
+      const game = document.getElementById('game');                
+      const bg = document.getElementById('gameBg');                
+      const estado = document.getElementById('estadoJuego');       
+      const cuadroTexto = document.getElementById('cuadroTexto');  
+      const back = document.getElementById('back');                
+
+      const botones = {
+        fotografo: { bg: 'aurorafondo.png', personaje: 'personaje_fotografo', texto: 'Mira la aurora qué bonita illo' },
+        granjero:  { bg: 'granja.png', personaje: 'personaje_granjero', texto: 'Test 2' },
+        musulmana: { bg: 'desierto.png', personaje: 'personaje_musulmana', texto: 'Qué caloh' },
+        piloto:    { bg: 'avion.jpg', personaje: 'personaje_piloto', texto: 'TEST'},
+        profesor: {bg: 'salamanca.png', personaje: 'personaje_profesor', texto: 'TEST'}
+      };
+
+      const el = (id)=> game.querySelector('#'+id);
+      const cuadroTextoElement = el('cuadroTexto');
+      const backButton = el('back'); 
+
+      const closeBtn1=document.getElementById('cerrarPopup1')
+      const closeBtn2=document.getElementById('cerrarPopup2')
+      const closeBtn3=document.getElementById('cerrarPopup3')
+      const closeBtn4=document.getElementById('cerrarPopup4')
+      const closeBtn5=document.getElementById('cerrarPopup5')
+      const closeBtn6=document.getElementById('cerrarPopup6')
+
+      const closeBtn7=document.getElementById('cerrarPopup7')
+      const closeBtn8=document.getElementById('cerrarPopup8')
+      const closeBtn9=document.getElementById('cerrarPopup9')
+      const closeBtn10=document.getElementById('cerrarPopup10')
+
+      const A1 = document.getElementById('TormentaSolar');
+      const I1= document.getElementById('InfoSolar');
+
+      const A4 = document.getElementById('Def');
+      const I4= document.getElementById('InfoDef');
+
+      const A5 = document.getElementById('Events');
+      const I5= document.getElementById('InfoEvents');
+
+      const A6 = document.getElementById('Study');
+      const I6= document.getElementById('InfoStudy');
+
+      const A7 = document.getElementById('Info');
+      const I7= document.getElementById('InfoInfo');
+
+      const A8 = document.getElementById('Avatars');
+      const I8= document.getElementById('InfoAvatars');
+
+      const A9 = document.getElementById('Images');
+      const I9= document.getElementById('InfoBackgrounds');
+
+      const A10 = document.getElementById('Icons');
+      const I10 = document.getElementById('InfoIcons');
+
+      A1.addEventListener('click', () => {
+        I1.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+
+      closeBtn1.addEventListener('click', () => {
+        I1.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+
+      
+      I1.addEventListener('click', (e) => {
+        if (e.target === I1) {
+          I1.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+
+      A4.addEventListener('click', () => {
+        I4.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+
+      
+      closeBtn4.addEventListener('click', () => {
+        I4.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+
+      
+      I4.addEventListener('click', (e) => {
+        if (e.target === I4) {
+          I4.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+
+      A5.addEventListener('click', () => {
+        I5.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+
+      
+      closeBtn5.addEventListener('click', () => {
+        I5.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+
+      
+      I5.addEventListener('click', (e) => {
+        if (e.target === I5) {
+          I5.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+
+      A6.addEventListener('click', () => {
+        I6.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+
+      
+      closeBtn6.addEventListener('click', () => {
+        I6.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+
+      
+      I6.addEventListener('click', (e) => {
+        if (e.target === I6) {
+          I6.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+      A7.addEventListener('click', () => {
+        I7.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+
+      
+      closeBtn7.addEventListener('click', () => {
+        I7.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+
+      
+      I7.addEventListener('click', (e) => {
+        if (e.target === I7) {
+          I7.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+      A8.addEventListener('click', () => {
+        I8.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+
+      
+      closeBtn8.addEventListener('click', () => {
+        I8.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+
+      
+      I8.addEventListener('click', (e) => {
+        if (e.target === I8) {
+          I8.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+      A9.addEventListener('click', () => {
+        I9.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+
+      
+      closeBtn9.addEventListener('click', () => {
+        I9.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+
+      
+      I9.addEventListener('click', (e) => {
+        if (e.target === I9) {
+          I9.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+      A10.addEventListener('click', () => {
+        I10.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+
+      
+      closeBtn10.addEventListener('click', () => {
+        I10.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+
+      
+      I10.addEventListener('click', (e) => {
+        if (e.target === I10) {
+          I10.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+  //NOMBRE
+  function askForName() {
+    return new Promise((resolve) => {
+        const modal = document.getElementById('nameModal');
+        const input = document.getElementById('nameInput');
+        const button = document.getElementById('nameSubmit');
+
+        modal.style.display='flex';
+        modal.removeAttribute('aria-hidden');
+        input.focus();
+
+        function submitHandler() {
+            const nombre = input.value.trim();
+            if (nombre) {
+                // Limpiar
+                modal.style.document='none';
+                modal.setAttribute('aria-hidden', 'true');
+                input.value = '';
+
+                button.removeEventListener('click', submitHandler);
+
+                resolve(nombre); 
+            } else {
+                alert("Por favor, escribe tu nombre.");
+            }
+        }
+
+        button.addEventListener('click', submitHandler);
+    });
+}
+
+
+  //CUESTIONARIO
+  const preguntasBase = [
+  {
+    enunciado: "What is our shield against solar winds?",
+    opciones: ["The magnetosphere", "Atmospheric gases", "The ISS (International Space Station)", "The Auroras Borealis"],
+    correcta: 0
+  },
+  {
+    enunciado: "Where can the Auroras Borealis be seen?",
+    opciones: ["At the equator", "All over the Earth", "Wherever it’s very cold", "At high latitudes near the North Pole"],
+    correcta: 3
+  },
+  {
+    enunciado: "What determines the color of the auroras?",
+    opciones: ["The place from which they’re seen", "The gases in the atmosphere", "The time of day", "The temperature"],
+    correcta: 1
+  },
+  {
+    enunciado: "What are radiation storms made of?",
+    opciones: ["Particles traveling at high speed from the Sun", "Light and heat", "Radio waves", "Solid matter such as minerals"],
+    correcta: 0
+  },
+  {
+    enunciado: "Which of the following areas is affected the most by radiation storms?",
+    opciones: ["Construction", "Food industry", "Telecommunications and Electronics", "Transportation"],
+    correcta: 2
+  },
+  {
+    enunciado: "What happens when ionized gas interacts with the magnetic field?",
+    opciones: ["Satellites reboot", "Electric currents are induced", "Auroras Australis appear", "The atmosphere’s temperature rises rapidly"],
+    correcta: 1
+  },
+  {
+    enunciado: "What are coronal mass ejections?",
+    opciones: ["Explosions in Earth’s atmosphere", "Explosions on the Sun’s corona that expel ionized gas into space", "Asteroids entering the atmosphere", "Rapid movements in the Sun’s atmosphere"],
+    correcta: 1
+  },
+  {
+    enunciado: "Where do coronal mass ejections occur?",
+    opciones: ["On Earth", "On the Moon", "On the Sun", "On all the planets in the Solar System"],
+    correcta: 2
+  },
+  {
+    enunciado: "Which layer of the atmosphere protects us from the Sun’s harmful UV radiation?",
+    opciones: ["The ozone layer", "The magnetosphere", "The ionosphere", "No layer protects us from radiation"],
+    correcta: 0
+  },
+  {
+    enunciado: "Which of these problems arises from the degradation of the ozone layer?",
+    opciones: ["Rising sea levels", "The appearance of diseases caused by radiation", "Disappearance of rainfall", "Decrease in oxygen in the air"],
+    correcta: 1
+  }
+
+];
+
+/* ============== Lógica ============== */
+const shuffle = (arr)=>arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+let $question, $choices, $bar, $step, $total, $form, $btnComprobar, $btnSiguiente, $btnReiniciar, $final, $aciertos, $total2, $porcentaje, $btnReiniciar2;
+let preguntas = [];
+let idx = 0;
+let aciertos = 0;
+let fallos = 0;
+let respondida = false;
+let fotografo_completado= 0;
+let musulmana_completado= 0;
+let profesor_completado= 0;
+let piloto_completado=0;
+let granjero_completado=0;
+let completados=0;
+let PlayerName="404";
+function bindQuizEls() {
+  // vuelve a buscar los nodos cada vez
+  $question      = document.getElementById('question');
+  $choices       = document.getElementById('choices');
+  $bar           = document.getElementById('bar');
+  $step          = document.getElementById('step');
+  $total         = document.getElementById('total');
+  $form          = document.getElementById('form');
+  $btnComprobar  = document.getElementById('btnComprobar');
+  $btnSiguiente  = document.getElementById('btnSiguiente');
+  $btnReiniciar  = document.getElementById('btnReiniciar');
+  $final         = document.getElementById('final');
+  $aciertos      = document.getElementById('aciertos');
+  $total2        = document.getElementById('total2');
+  $porcentaje    = document.getElementById('porcentaje');
+  $btnReiniciar2 = document.getElementById('btnReiniciar2');
+
+  // comprueba que estén todos
+  const missing = [
+    ['$question',$question], ['$choices',$choices], ['$bar',$bar], ['$step',$step],
+    ['$total',$total], ['$form',$form], ['$btnComprobar',$btnComprobar],
+    ['$btnSiguiente',$btnSiguiente], ['$btnReiniciar',$btnReiniciar],
+    ['$final',$final], ['$aciertos',$aciertos], ['$total2',$total2],
+    ['$porcentaje',$porcentaje], ['$btnReiniciar2',$btnReiniciar2]
+  ].filter(([,el]) => !el);
+
+  if (missing.length) {
+    console.error('Faltan nodos del quiz:', missing.map(m=>m[0]).join(', '));
+    return false;
+  }
+  return true;
+}
+
+function iniciar() {
+  fallos=0;
+  if (!bindQuizEls()) return;
+
+  // Conecta/actualiza los listeners AHORA que los nodos existen
+  $form.onsubmit = comprobarRespuesta;          // asegura 1 solo handler
+  $btnSiguiente.onclick = (e)=>{ e.preventDefault(); siguiente(); };;
+  $btnReiniciar.onclick = iniciar;
+  $btnReiniciar2.onclick = iniciar;
+
+  preguntas = preguntasBase.map(q => ({ ...q }));
+  idx = 0; aciertos = 0; respondida = false;
+
+  $total.textContent = preguntas.length;
+  $total2.textContent = preguntas.length;
+  $final.style.display="none";
+  $form.style.display="block";
+  render();
+}
+
+
+function render() {
+  const q = preguntas[idx];
+
+  $choices.innerHTML = q.opciones.map((op, i) => `
+    <label class="option">
+      <input type="radio" name="respuesta" value="${i}">
+      ${op}
+    </label>
+  `).join('');
+
+  $choices.querySelectorAll('.option').forEach(l => {
+    l.classList.remove('correct','wrong');
+    l.style.borderColor = '';
+    l.style.background = '';
+  });
+
+  respondida = false;
+  $btnComprobar.disabled = true;
+  $btnComprobar.style.display="block";
+  $btnSiguiente.style.display="none";
+
+  $choices.querySelectorAll('input[name="respuesta"]').forEach(r => {
+    r.addEventListener('change', () => { if (!respondida) $btnComprobar.disabled = false; });
+  });
+
+  $question.textContent = q.enunciado;
+  $step.textContent = idx + 1;
+  $bar.style.width = ((idx) / preguntas.length) * 100 + '%';
+}
+
+
+function comprobarRespuesta(e) {
+  e.preventDefault();
+  if (respondida) return;
+
+  const marcado = $choices.querySelector('input[name="respuesta"]:checked');
+  if (!marcado) return;
+
+  const elegido = Number(marcado.value);
+  const correcta = preguntas[idx].correcta;
+
+  const labels = [...$choices.querySelectorAll('.option')];
+
+  labels.forEach(l => {
+    l.classList.remove('correct','wrong');
+    l.style.borderColor = '';
+    l.style.background = '';
+  });
+
+  labels.forEach((lab, i) => {
+    if (i === correcta) {
+      lab.classList.add('correct');
+      lab.style.borderColor = '#22c55e';
+      lab.style.background  = 'rgba(34,197,94,.12)';
+    }
+    if (i === elegido && elegido !== correcta) {
+      lab.classList.add('wrong');
+      lab.style.borderColor = '#ef4444';
+      lab.style.background  = 'rgba(239,68,68,.12)';
+    }
+  });
+
+  if (elegido === correcta){
+    aciertos++;
+  } else{
+    fallos++;
+  }
+  if (fallos==1) heart1.style.display='none';
+  if (fallos==2) heart2.style.display='none';
+  if (fallos==3) heart3.style.display='none'; 
+  if (fallos>=3){
+    GameOver();
+    return;
+  }
+  $choices.querySelectorAll('input').forEach(inp => inp.disabled = true);
+  respondida = true;
+  $btnComprobar.style.display="none";
+  $btnSiguiente.style.display="block";
+  $bar.style.width = ((idx + 1) / preguntas.length) * 100 + '%';
+}
+
+
+
+function siguiente() {
+  if (idx < preguntas.length - 1) {
+    idx++;
+    render();
+  } else {
+    CuestionarioAcertado();
+  }
+}
+      const A2 = document.getElementById('RadiaciónCósmica');
+      const I2= document.getElementById('InfoCósmica');
+
+      A2.addEventListener('click', () => {
+        I2.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+
+      
+      closeBtn2.addEventListener('click', () => {
+        I2.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+
+      I2.addEventListener('click', (e) => {
+        if (e.target === I2) {
+          I2.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+      const A3 = document.getElementById('AuroraBoreal');
+      const I3= document.getElementById('InfoAurora');
+
+  
+      A3.addEventListener('click', () => {
+        I3.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+
+      
+      closeBtn3.addEventListener('click', () => {
+        I3.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+
+      I3.addEventListener('click', (e) => {
+        if (e.target === I3) {
+          I3.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+
+
+
+      // ESCRIBIR TEXTO
+      let typingTimer = null;
+
+      function stopEscritura(){
+        if(typingTimer){
+          clearInterval(typingTimer);
+          typingTimer = null;
+        }
+      }
+
+      function waitForKeypress() {
+    return new Promise(resolve => {
+        function onKeyPress(event) {
+            document.removeEventListener('keydown', onKeyPress); 
+            resolve(event); 
+        }
+        document.addEventListener('keydown', onKeyPress);
+    });
+}
+
+
+      function escribirTexto(elemento, texto, velocidad = 30){
+        if(!elemento) return;
+        stopEscritura();                 
+        elemento.textContent = '';       
+        let i = 0;
+        typingTimer = setInterval(()=>{
+          elemento.textContent += texto.charAt(i++);
+          if(i >= texto.length){
+            stopEscritura();             
+          }
+        }, velocidad);
+      }
+      async function mostrarTexto(texto){
+        escribirTexto(
+              cuadroTextoElement,
+              texto
+            );
+      }
+
+      async function mostrarEscena3(){
+        bg.style.backgroundImage = `url('ISS.png')`;
+        personaje_aurora.style.display = 'none';
+        personaje_aurora_astronauta.style.display= 'block';
+        if(cuadroTextoElement) cuadroTextoElement.style.display = 'none';
+        if(estado) estado.textContent = 'Third Scene';
+        if(cuadroTextoElement){
+            cuadroTextoElement.style.display='block';
+            escribirTexto(
+              cuadroTextoElement,
+              "I suppose while working on your science project you’ve visited my website, Project Aurora , where I share tons of information about space weather."
+            );
+            await waitForKeypress();
+            escribirTexto(
+              cuadroTextoElement,
+              "But I didn’t bring you all the way to the International Space Station just to tell you what you can already read on my site. I brought you here because from up here, we help people all around the world who are affected by solar storms."
+            );
+            await waitForKeypress();
+            escribirTexto(
+              cuadroTextoElement,
+              "From this vantage point, we can observe these phenomena and study them in depth so we can explain to everyone what’s happening, that’s our mission."
+            );
+            await waitForKeypress();
+            escribirTexto(
+              cuadroTextoElement,
+              "However, we don’t have enough people on Earth to check whether the problems have been solved, WE NEED YOUR HELP, "+PlayerName+"!"
+            );
+            await waitForKeypress();
+            escribirTexto(
+              cuadroTextoElement,
+              "From the ISS control panel, you’ll be able to see a world map showing the places we’ve been working on recently. Go down, talk to those affected, and gather as much information as you can. That way, you can also keep working on your science project (wink wink)."
+            );
+            await waitForKeypress();
+            escribirTexto(
+              cuadroTextoElement,
+              "Good luck, "+PlayerName+"!"
+            );
+            await waitForKeypress();
+            mostrarMapa();
+      }
+    }
+
+     async function mostrarEscena2(){
+        bg.style.backgroundImage = `url('lab.jpg')`;
+        if(backButton) backButton.style.display = 'none';  
+        if(cuadroTextoElement) cuadroTextoElement.style.display = 'none';
+        if(estado) estado.textContent = 'Second Scene';
+        if(cuadroTextoElement){
+            cuadroTextoElement.style.display='block';
+            escribirTexto(
+              cuadroTextoElement,
+              "You wake up dazed, you have no idea where you are, though the place feels oddly familiar. On a nearby sign, you read: “SPACE RESEARCH CENTER.” That’s when it all comes back to you, you’re in the laboratory of Dr. Aurora, the renowned scientist who has spent years studying space. You hear footsteps approaching… and you quickly hide."
+            );
+            await waitForKeypress();
+            personaje_aurora.style.display = 'block'
+            cuadroTextoElement.style.display='block';
+            mostrarTexto("Who’s there? I remind you this is a high-security area!");
+            await waitForKeypress();
+            PlayerName=await askForName();
+            nameModal.style.display='none';
+            escribirTexto(
+              cuadroTextoElement,
+              "Ah, there you are! Wait a second… you are "+PlayerName+"! It’s been so long!"
+            );
+            await waitForKeypress();
+            cuadroTextoElement.style.display='block';
+            escribirTexto(
+              cuadroTextoElement,
+              "What am I doing here? Well, I work here, I’m a researcher here. Together with my team, we dedicate ourselves to uncovering the mysteries of space and all its secrets. Right now, you’ve caught me in the middle of a study on space weather, something like the meteorology of space which, believe it or not, is very important for all of us."
+            );
+            await waitForKeypress();
+            mostrarTexto("Space weather is the set of physical conditions that occur in outer space and can have a direct impact on Earth, the technology we use, and the systems we have in orbit. And believe it or not, it plays a very important role in our everyday lives.")
+            await waitForKeypress();
+            escribirTexto(
+              cuadroTextoElement,
+              "I’m sure you have lots of questions, but don’t worry! By the time this adventure is over, you’ll know everything you need about space weather."
+            );
+            await waitForKeypress();
+            escribirTexto(
+              cuadroTextoElement,
+              "Come with me!"
+            );
+            await waitForKeypress();
+            mostrarEscena3();
+          }
+      }
+
+
+  async function mostrarMapa() {
+  try {
+    personaje_aurora_astronauta.style.display = 'none'
+    bg.style.backgroundImage = `url('earth.png')`;
+    ocultarTodo();
+    mostrarPuntosMapa();                 
+    if(backButton) backButton.style.display = 'none';  
+    if(cuadroTextoElement) cuadroTextoElement.style.display = 'none';
+    if(estado) estado.textContent = 'Interactive World Map';
+    if (piloto_completado == 1 && granjero_completado==1 && musulmana_completado==1 && profesor_completado==1 && fotografo_completado==1){
+      cuadroTextoElement.style.display = 'block';
+      mostrarTexto("Congratulations!! You've completed all the missions!! Let's go back to Aurora");
+      await waitForKeypress();
+      mostrarEscenaFinal();
+    }
+  } catch(err) { 
+    console.error('Error al mostrar mapa', err); 
+  }
+}
+    
+      function ocultarTodo(){
+        Object.values(botones).forEach(b => { const p = el(b.personaje); if(p) p.style.display='none'; });
+        if(cuadroTextoElement) cuadroTextoElement.style.display='none';
+      }
+      function ocultarPuntosMapa(){
+        Object.keys(botones).forEach(id => { const btn = el(id); if(btn) btn.style.display='none'; });
+      }
+
+      function mostrarPuntosMapa(){
+        Object.keys(botones).forEach(id => { const btn = el(id); if(btn) btn.style.display='block'; });
+        if (granjero_completado==1) granjero.style.display='none';
+        if (profesor_completado==1) profesor.style.display='none';
+        if (musulmana_completado==1) musulmana.style.display='none';
+        if (piloto_completado==1) piloto.style.display='none';
+        if (fotografo_completado==1) fotografo.style.display='none';
+      }
+
+      async function  MostrarEscenaProfesor(){
+        bg.style.backgroundImage = `url('salamanca.png')`;
+        //backButton.style.display = 'block';
+        personaje_profesor.style.display = 'block';
+        cuadroTextoElement.style.display='block';
+        if(estado) estado.textContent = 'Vicente del Castillo';
+        mostrarTexto("Wow! You’re here! I’m Vicente del Castillo, a history professor at the University of Salamanca and a passionate fan of everything related to space. Let me tell you some historical curiosities about space weather!");
+        await waitForKeypress();
+        mostrarTexto("As you probably know, auroras appear near the Earth’s poles. However, sometimes massive solar eruptions occur, making auroras visible from almost anywhere in the world. These eruptions, as my colleagues have surely told you, can cause many problems. But for now, let’s relax and just focus on how beautiful auroras truly are.");
+        await waitForKeypress();
+        mostrarTexto("One of the oldest records of auroras comes from China, dating back to the 8th century B.C. The observations described red and white lights filling the sky, mythologically interpreted as the flame of a dragon. Today, we can be fairly certain that what our ancestors witnessed was a powerful coronal mass ejection from the Sun.");
+        await waitForKeypress();
+        mostrarTexto("There are many similar legends scattered across different centuries and parts of the world, which makes sense given the rarity of these phenomena.");
+        await waitForKeypress();
+        mostrarTexto("Moving closer to the present, we have the Carrington Event, the strongest geomagnetic storm ever recorded. Gigantic auroras were seen from places far from the poles, such as Cuba and Colombia. The sky was filled with dazzling lights, people could even read at night!");
+        await waitForKeypress();
+        mostrarTexto("There are many other recorded examples, though none as remarkable as that one. In fact, in May 2024, we were able to observe beautiful, brightly colored auroras from Spain, and luckily, I didn’t miss them!");
+        await waitForKeypress();
+        mostrarTexto("If you need more historical information for your project, don’t hesitate to write to me. But I suppose you’ll have to continue your adventure now. Good luck and safe travels!");
+        await waitForKeypress();
+        profesor_completado=1;
+        completados++;
+        mostrarMapa();
+      }
+
+      async function MostrarEscenaGranjero(){
+          bg.style.backgroundImage = `url('granja.png')`;
+          //backButton.style.display = 'block';
+          personaje_granjero.style.display = 'block';
+          cuadroTextoElement.style.display='block';
+          if(estado) estado.textContent = 'James Forest';
+          mostrarTexto("Look who’s coming this way, it is "+PlayerName+"! Dr. Aurora already told me you don’t usually come out to the countryside.");
+          await waitForKeypress();
+          mostrarTexto("Who am I, you ask? No wonder you don’t know me, I barely use any technology except what’s needed to take care of my farm. But let me introduce myself.");
+          await waitForKeypress();
+          mostrarTexto("I’m James Forest, a farmer and environmental activist who has dedicated his life to nature and his land. I’m nearly 70 years old now, and I don’t get along too well with modern technology. Throughout my career as an activist, I’ve tried to stop the advance of climate change, but as you can see, it hasn’t had much effect.");
+          await waitForKeypress();
+          mostrarTexto("The atmosphere, as you probably know, is essential for protecting us from the dangers of space, with the ozone layer being one of its most important parts, it shields us from the Sun’s harmful radiation.");
+          await waitForKeypress();
+          mostrarTexto("Unfortunately, our pollution has severely damaged this layer, reducing its protective ability. Over time, the radiation storms that reach Earth can more easily penetrate it, causing serious health problems such as skin cancer or cataracts.");
+          await waitForKeypress();
+          mostrarTexto("Lately, efforts to change this situation have been increasing, and environmental activists like me are finally starting to be taken seriously. According to Dr. Aurora’s data, if we stick to our plans, by mid-century the ozone layer will be back to normal.");
+          await waitForKeypress();
+          granjero_completado=1;
+          completados++;
+          mostrarMapa();
+      }
+      async function MostrarEscenaPiloto(){
+        bg.style.backgroundImage = `url('avion.png')`;
+        //backButton.style.display = 'block';
+        cuadroTextoElement.style.display='block';
+        if(estado) estado.textContent = 'Vayu Rajan';
+        mostrarTexto("Grrr Grrr… Control tower, do you copy? Control tower? It’s not working.");
+        await waitForKeypress();
+        personaje_piloto.style.display = 'block';
+        mostrarTexto("What a scare, "+PlayerName+"! Aurora didn’t tell me you were coming. I’m Vayu Rajan, a pilot from India who just graduated from flight academy. I’m 25 years old, I fly all over Asia and I also have terrible luck!");
+        await waitForKeypress();
+        mostrarTexto("I’ve lost all communication with the control tower, and my GPS isn’t working. From in here, there’s nothing we can do but wait. Good thing I filled up the fuel tank before takeoff!");
+        await waitForKeypress();
+        mostrarTexto("Why can’t we do anything? Well, it’s simple, Earth is being affected by a solar storm, specifically a radiation storm.");
+        await waitForKeypress();
+        mostrarTexto("These storms are made up of highly energetic charged particles traveling at incredible speeds from the Sun to the Earth. The dangers of these storms are many, but for us in particular, they affect the ionization of atoms in the ionosphere, a group of atmospheric layers through which radio signals travel.");
+        await waitForKeypress();
+        mostrarTexto("As the charge density increases, its properties change, making it harder for radio waves to travel properly. This causes signal delays, loss of precision, and can even alter the orbits of GPS satellites!");
+        await waitForKeypress();
+        mostrarTexto("All of this makes it very difficult or even impossible for us to communicate during these phenomena.");
+        await waitForKeypress();
+        personaje_piloto.style.display = 'none';
+        mostrarTexto("(Beep beep… Control tower here. All communications with the ground have been restored. We recommend you land as soon as possible.)");
+        await waitForKeypress();
+        personaje_piloto.style.display = 'block';
+        mostrarTexto("What luck! It’s working again! I’m taking you with me on every trip, you’re like a lucky charm! I hope what I’ve told you helps with your project. Have a safe journey back to the International Space Station!");
+        await waitForKeypress();
+        piloto_completado=1;
+        completados++;
+        mostrarMapa();
+      }
+      async function MostrarEscenaFotografo(){
+          bg.style.backgroundImage = `url('cabaña.jpg')`;
+          //backButton.style.display = 'block';
+          personaje_fotografo.style.display = 'block';
+          if(estado) estado.textContent = 'Stjerne Nordlys';
+          cuadroTextoElement.style.display='block';
+            mostrarTexto("Come in, come in! I’ve been waiting for you, "+PlayerName+"!!! Dr. Aurora has told me wonderful things about you. Well, first things, let me introduce myself, good manners never hurt.");
+            await waitForKeypress();
+            mostrarTexto("I’m Stjerne Nordlys, which means “Northern Light” in Norwegian, so you can probably guess what I do. I’m 40 years old and I work here in Norway searching for and photographing the northern lights, I’m kind of a sky hunter.");
+            await waitForKeypress();
+            mostrarTexto("Come on, follow me! Let’s go chase some auroras!")
+            await waitForKeypress();
+          bg.style.backgroundImage = `url('aurorafondo.png')`;
+          mostrarTexto("To be able to chase the northern lights, you first need to understand what they are: Auroras are luminous phenomena that form at both poles, Aurora Borealis in the North Pole and Aurora Australis in the South Pole. The latter are the lesser-known sisters, but just as beautiful, and they can only be seen at night.");
+          await waitForKeypress();
+          mostrarTexto("They appear when solar winds reach the Earth, carrying charged particles and energy. Our magnetosphere protects us by deflecting those charged particles toward the poles, that’s why we’re here, not because we enjoy the cold!");
+          await waitForKeypress();
+          mostrarTexto("These energy-filled particles share some of their energy with the gases in the atmosphere, exciting their atoms. When those gases release the absorbed energy, that’s when the magic happens, the energy appears as light, creating the stunning displays we call AURORAS.");
+          await waitForKeypress();
+          mostrarTexto("The colors depend on the gases in the atmosphere. For example, my favorite color, red, is produced by oxygen, just like green, while nitrogen gives off blue and purple tones.");
+          await waitForKeypress();
+          mostrarTexto("With this, you’ll have more than enough for Dr. Aurora. Remember to bring her some photos of the auroras borealis and say hi to her from me!");
+          await waitForKeypress();
+          mostrarTexto("Safe travels, "+PlayerName+"! And best of luck with your project! ");
+          await waitForKeypress();
+          fotografo_completado=1;
+          completados++;
+          mostrarMapa();
+      }
+
+
+      async function Final(){
+        bg.style.backgroundImage = `url('casa.jpg')`;
+        if(cuadroTextoElement) cuadroTextoElement.style.display = 'none';
+        if(estado) estado.textContent = 'Finale';
+        cuadroTextoElement.style.display='block';
+        mostrarTexto("You open your eyes and realize you’re in the same place, you haven’t moved an inch since you fell asleep working on that annoying science project.");
+        await waitForKeypress();
+        mostrarTexto("The words of Dr. Aurora echo in your mind: “I’m sure you’ll do amazing on your own”" );
+        await waitForKeypress();
+        mostrarTexto("You jump up and start writing furiously about solar storms, geomagnetic fields… The ideas just flow, and suddenly, BAM! You’ve finished your project, and you know that tomorrow, you’re going to absolutely nail it!");
+        await waitForKeypress();
+        mostrarTexto("Press Esc to exit the game");
+      }
+
+      async function CuestionarioAcertado(){
+        quiz.style.display='none';
+        heart1.style.display='none';
+        heart2.style.display='none';
+        heart3.style.display='none';
+        personaje_aurora_astronauta.style.display='block';
+        bg.style.backgroundImage = `url('ISS.png')`;
+        if(cuadroTextoElement) cuadroTextoElement.style.display = 'none';
+        if(estado) estado.textContent = 'Mission Completed';
+        cuadroTextoElement.style.display='block';
+        mostrarTexto("That was incredible! What a relief, I thought this was the end!");
+        await waitForKeypress();
+        mostrarTexto("I don’t know how to thank you for such a heroic act. Ask me for anything you want!");
+        await waitForKeypress();
+        mostrarTexto("What? You want me to help you with your science project? After what you’ve just done, I’m sure you’ll do amazing on your own!");
+        await waitForKeypress();
+        mostrarTexto("It’s time to say goodbye now… I hope you have a phenoomeeenaaaal trip… (the voice fades away as everything blurs, you begin to wake up).");
+        await waitForKeypress();
+        personaje_aurora_astronauta.style.display='none';
+        oscurecerPantalla2();
+      }
+
+
+      async function Cuestionario(){
+        personaje_aurora.style.display='none';
+        heart1.style.display='block';
+        heart2.style.display='block';
+        heart3.style.display='block';
+        bg.style.backgroundImage = `url('sol.png')`;
+        if(cuadroTextoElement) cuadroTextoElement.style.display = 'none';
+        if(estado) estado.textContent = 'Quiz';
+        await waitForKeypress();
+        quiz.style.display="block";
+        iniciar();
+      } 
+      async function Restart(){
+            bg.style.backgroundImage = `url('ISS.png')`;
+            personaje_aurora_astronauta.style.display='none';
+            cuadroTextoElement.style.display='block';
+            escribirTexto(cuadroTextoElement, ". . .");
+            await waitForKeypress();
+            escribirTexto(cuadroTextoElement, " (Suddenly everything shakes and people start to panic, a solar storm is hitting the ISS)");
+            await waitForKeypress();
+            personaje_aurora_astronauta.style.display='block';
+            escribirTexto(cuadroTextoElement, "¡Quick, "+PlayerName+"!  I need you to activate the shield!");
+            await waitForKeypress();
+            escribirTexto(cuadroTextoElement, "If you don’t, the storm’s radiation will tear apart the ISS and with it our research and all of us!!!");
+            Cuestionario();
+      }
+      async function mostrarEscenaFinal(){
+        ocultarTodo();
+        backButton.style.display = 'none';
+        personaje_aurora_astronauta.style.display='block';
+        bg.style.backgroundImage = `url('ISS.png')`;
+        if(cuadroTextoElement) cuadroTextoElement.style.display = 'none';
+        if(estado) estado.textContent = 'Final Scene';
+        cuadroTextoElement.style.display='block';
+            escribirTexto(
+              cuadroTextoElement,
+              "WOW! Congratulations, "+PlayerName+"! We knew you could do it!!!"
+            );
+            await waitForKeypress();
+            escribirTexto(
+              cuadroTextoElement,
+              "Thanks to you we’ve received all the information we needed to continue our research, thank you so much!"
+            );
+            await waitForKeypress();
+            Restart();
+      }
+      async function GameOver(){
+        quiz.style.display="none"
+        bg.style.backgroundImage = `url('GAMEOVER.png')`;
+        cuadroTextoElement.style.display='block';
+        mostrarTexto("Game Over, you ran out of shields. Press any key to restart de quiz");
+        await waitForKeypress();
+        Restart();
+      }
+      async function MostrarEscenaMusulmana(){
+          bg.style.backgroundImage = `url('desierto.png')`;
+          //backButton.style.display = 'block';
+          if(estado) estado.textContent = 'Nadia Al-Farouq';
+          cuadroTextoElement.style.display='block';
+          mostrarTexto("(Sound of tools clanking)");
+          personaje_musulmana.style.display = 'block';
+          mostrarTexto("Phew, what a rough day I’m having. The whole city is without power. Luckily, with the help of the townspeople, it’s almost fixed.");
+          await waitForKeypress();
+          mostrarTexto("Hello, "+PlayerName+"! You probably don’t know me, I’m Nadia Al-Farouq, an electrical engineer. I’m 54 years old now, but ever since I graduated from university three decades ago, I’ve been in charge of managing the electrical systems of my hometown.");
+          await waitForKeypress();
+          mostrarTexto("I hope you’ve come to lend a hand. Last night, the solar storm affecting the entire planet hit my city hard and damaged all the electrical systems. We’ve been without power since then.");
+          await waitForKeypress();
+          mostrarTexto("Our safety systems detected a sudden spike in voltage during the night, which completely melted part of the circuit and rendered it useless.");
+          await waitForKeypress();
+          mostrarTexto("How could that happen, you ask? I wondered the same thing, but now I know. It seems that one of the phenomena caused by solar storms is coronal mass ejections, which release large amounts of ionized gas from the Sun at high speed.");
+          await waitForKeypress();
+          mostrarTexto("When this mass of gas reaches Earth, it interacts with our magnetic field and ends up inducing strong electric currents in satellites, power grids, and other electrical systems. Since these currents are extremely difficult to control, they often cause serious damage to electrical infrastructure.");
+          await waitForKeypress();
+          mostrarTexto("In addition to the local residents, we’ve asked for help from Dr. Aurora, and she’s sent several technicians who have made things much easier for us.");
+          await waitForKeypress();
+          mostrarTexto("Please thank Aurora for me, and thank you so much for coming to see us! Good luck with your project, and goodbye!");
+          await waitForKeypress();
+          musulmana_completado=1;
+          completados++;
+          mostrarMapa();
+      }
+ 
+      function mostrarEscenaInicial(){
+        try{
+          personaje_aurora.style.display= 'none'
+          bg.style.backgroundImage = `url('casa.jpg')`;     
+          ocultarTodo();                                    
+          ocultarPuntosMapa();                              
+          if(backButton) backButton.style.display='none';               
+          if(estado) estado.textContent = 'Intro';
+
+          if(cuadroTextoElement){
+            cuadroTextoElement.style.display='block';
+            escribirTexto(
+              cuadroTextoElement,
+              "You’ve spent the whole day preparing that dreaded presentation on space weather for tomorrow’s science class. The teacher has put a lot of pressure on you, and you need to nail it. You barely have any information, and you’re exhausted from trying to piece this puzzle together. Suddenly, an overwhelming tiredness takes hold of you, and you fall fast asleep."
+            );
+          }
+        }catch(err){ console.error('Error en escena inicial', err); }
+      }
+
+      function mostrarEscena(id){
+        try{
+          ocultarTodo();
+          ocultarPuntosMapa();
+          if (id=='granjero'){
+            MostrarEscenaGranjero();
+          }else{
+            if (id=="musulmana"){
+              MostrarEscenaMusulmana();
+            }else{ if (id=="fotografo"){ 
+              MostrarEscenaFotografo();
+              }else{ if (id=="piloto"){
+                MostrarEscenaPiloto();
+              }else {if (id=="profesor"){
+                MostrarEscenaProfesor();
+              }
+
+              }
+            }
+            }
+          }
+        }catch(err){ console.error('Error al mostrar escena', err); }
+      }
+
+   function oscurecerPantalla() {
+  const fadeLayer = document.createElement('div');
+  fadeLayer.style.position = 'absolute';
+  fadeLayer.style.top = '0';
+  fadeLayer.style.left = '0';
+  fadeLayer.style.width = '100%';
+  fadeLayer.style.height = '100%';
+  fadeLayer.style.backgroundColor = 'black';
+  fadeLayer.style.zIndex = '9999';
+  fadeLayer.style.opacity = '0';
+  fadeLayer.style.transition = 'opacity 0.5s ease-in-out';
+  modalBody.appendChild(fadeLayer);
+
+  requestAnimationFrame(() => {
+    fadeLayer.style.opacity = '1';
+  });
+
+  fadeLayer.addEventListener('transitionend', function handler() {
+    fadeLayer.removeEventListener('transitionend', handler);
+
+    mostrarEscena2();
+
+    setTimeout(function() {
+    requestAnimationFrame(() => {
+      fadeLayer.style.opacity = '0';
+      fadeLayer.addEventListener('transitionend', () => fadeLayer.remove());
+    });
+}, 500);
+  });
+}
+
+
+function oscurecerPantalla2() {
+  const fadeLayer = document.createElement('div');
+  fadeLayer.style.position = 'absolute';
+  fadeLayer.style.top = '0';
+  fadeLayer.style.left = '0';
+  fadeLayer.style.width = '100%';
+  fadeLayer.style.height = '100%';
+  fadeLayer.style.backgroundColor = 'black';
+  fadeLayer.style.zIndex = '9999';
+  fadeLayer.style.opacity = '0';
+  fadeLayer.style.transition = 'opacity 0.5s ease-in-out';
+  modalBody.appendChild(fadeLayer);
+
+  requestAnimationFrame(() => {
+    fadeLayer.style.opacity = '1';
+  });
+
+  fadeLayer.addEventListener('transitionend', function handler() {
+    fadeLayer.removeEventListener('transitionend', handler);
+
+    Final();
+
+    setTimeout(function() {
+    requestAnimationFrame(() => {
+      fadeLayer.style.opacity = '0';
+      fadeLayer.addEventListener('transitionend', () => fadeLayer.remove());
+    });
+}, 500);
+  });
+}
+
+
+
+      function manejarTeclado(event){
+        const enIntro = estado && estado.textContent === 'Intro';
+        if(enIntro && cuadroTextoElement && cuadroTextoElement.textContent && 
+           cuadroTextoElement.style.display !== 'none'){
+          oscurecerPantalla();
+          stopEscritura();
+        }
+      }
+
+      window.addEventListener('keydown', manejarTeclado);
+
+      Object.keys(botones).forEach(id => { 
+        const btn = el(id);
+        if(btn) {
+          btn.addEventListener('click', function() {
+            mostrarEscena(id);
+          });
+        }
+      });
+
+      if(backButton){ backButton.addEventListener('click', ()=>{
+        mostrarMapa();
+        if(estado) estado.textContent = 'Interactive World Map';
+      }); }
+
+      function openGame(){
+        try{
+          modal.setAttribute('aria-hidden','false');
+          heart1.style.display="none";
+          heart2.style.display="none";
+          heart3.style.display="none";
+          quiz.style.display="none";
+          modal.style.display = 'flex';
+          // Intentar pantalla completa (si el navegador lo permite en gesto de usuario)
+          try{
+            if(modalBody?.requestFullscreen){ modalBody.requestFullscreen(); }
+            else if(modalBody?.webkitRequestFullscreen){ modalBody.webkitRequestFullscreen(); }
+          }catch(e){ /* Si FS es bloqueado, dejamos el modal visible igualmente */ }
+          setTimeout(()=>{ game.focus(); }, 0);
+          mostrarEscenaInicial();
+        }catch(err){ console.error('Error al abrir el juego', err); }
+      }
+
+      function closeGame(){
+        try{
+          quiz.style.display='none';
+          modal.setAttribute('aria-hidden','true');
+          modal.style.display = 'none';
+          try{
+            if(document.fullscreenElement){ document.exitFullscreen?.(); }
+            else if(document.webkitFullscreenElement){ document.webkitExitFullscreen?.(); }
+          }catch(e){ /* noop */ }
+          backButton?.click();
+        }catch(err){ console.error('Error al cerrar el juego', err); }
+      }
+
+      if(openBtn){ openBtn.addEventListener('click', (e)=>{ e.preventDefault(); openGame(); }); }
+      if(thumbEl){ thumbEl.addEventListener('click', (e)=>{ if(e.target && e.target.id !== 'btnPlay') openGame(); }); }
+      document.addEventListener('click', (e)=>{ const t=e.target; if(t && (t.id==='btnPlay' || t.closest?.('#btnPlay'))){ e.preventDefault(); openGame(); }});
+      window.__openGame = openGame;
+
+      if(exitBtn){ exitBtn.addEventListener('click', (e)=>{ e.preventDefault(); closeGame(); }); }
+      document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && modal.getAttribute('aria-hidden')==='false'){ closeGame(); } });
+      modal.addEventListener('click', (e)=>{ if(e.target === modal){ closeGame(); } });
+
+      console.log('%cJuego listo','padding:2px 6px;border-radius:6px;background:#0a0e13;color:#49a3ff');
+    })();
+</script>
+
+</body>
+</html>
